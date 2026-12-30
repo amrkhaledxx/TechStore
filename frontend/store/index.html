@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101831">
+<title>TechStore | متجر الإلكترونيات</title>
+<link rel="stylesheet" href="/shop/assets/shop.css">
+<script defer src="/shop/assets/art.js"></script>
+<script defer src="/shop/assets/shop.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" id="graphics" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="brand" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M3 5h27l-3 6H16l-3 15H6l3-15H1zM20 14h6l-2 6h-6z"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><path d="M2 3h3l2 12h12l2-9H6M8 19h.01M18 19h.01"/><circle cx="8" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-3 5 7-1 12 6 18-1 27 6 20 13Z"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21a9 7 0 0 1 18 0"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7L12 2zm0 20V12l10-5M2 7l10 5M7 4.5l10 5v4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="sort" viewBox="0 0 24 24"><path d="M7 4v16m-4-4 4 4 4-4M17 20V4m4 4-4-4-4 4"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="logo" dir="ltr" href="#top" data-act="home"><svg aria-hidden="true"><use href="#brand"/></svg>TechStore</a>
+  <label class="search"><svg class="ic"><use href="#find"/></svg><input id="query" aria-label="البحث عن منتج" type="search" placeholder="ابحث عن منتج أو فئة..." maxlength="120" autocomplete="off"></label>
+  <nav>
+   <button data-act="orders" aria-label="طلباتي" title="طلباتي"><svg class="ic"><use href="#box"/></svg><span>طلباتي</span></button>
+   <button data-act="favorites" aria-label="المفضلة" id="favorites" aria-pressed="false" title="المفضلة"><svg class="ic"><use href="#heart"/></svg></button>
+   <button data-act="account" id="account" aria-label="حسابي"><svg class="ic"><use href="#user"/></svg><span id="username">تسجيل الدخول</span></button>
+   <button class="basket" data-act="cart" aria-label="السلة"><svg class="ic"><use href="#cart"/></svg><b id="qty">0</b></button>
+  </nav>
+ </div>
+</header>
+<main class="wrap" id="top">
+ <section id="hero" aria-label="منتجات مختارة" hidden></section>
+ <section id="catalog" aria-labelledby="headline">
+  <div class="between title">
+   <div class="row"><h1 id="headline">كل المنتجات</h1><span id="count"></span></div>
+   <label class="sort"><svg class="ic"><use href="#sort"/></svg>
+    <select id="sortBy" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option><option value="asc">السعر من الأقل</option><option value="desc">السعر من الأعلى</option><option value="stock">المتاح أولًا</option></select>
+   </label>
+  </div>
+  <div id="filters" aria-label="فئات المنتجات"></div>
+  <div id="products" aria-live="polite"><p>جاري تحميل المنتجات…</p></div>
+ </section>
+</main>
+<footer><div class="wrap between"><b dir="ltr">TechStore</b><small>متجر تجريبي · كل عمليات الدفع محاكاة</small></div></footer>
+<dialog id="panel" aria-labelledby="heading">
+ <div class="between panelbar"><h2 id="heading"></h2><button class="round" aria-label="إغلاق" data-act="close"><svg class="ic"><use href="#close"/></svg></button></div>
+ <div id="inside"></div><div id="problem" role="alert" hidden></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
